@@ -1,0 +1,77 @@
+@* ════ Views/Products/Create.cshtml ════ *@
+@model ProductViewModel
+@{ ViewData["Title"] = "Nuevo Producto"; }
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header fw-semibold">
+                <i class="bi bi-box-fill text-primary me-2"></i>Nuevo Producto
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label asp-for="Name" class="form-label fw-medium"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Nombre del producto" autofocus />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="SKU" class="form-label fw-medium"></label>
+                            <input asp-for="SKU" class="form-control font-monospace" placeholder="PROD-001" />
+                            <span asp-validation-for="SKU" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label fw-medium"></label>
+                            <textarea asp-for="Description" class="form-control" rows="2"
+                                      placeholder="Descripción opcional..."></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Price" class="form-label fw-medium"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">RD$</span>
+                                <input asp-for="Price" class="form-control" placeholder="0.00" step="0.01" />
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="MinimumStock" class="form-label fw-medium"></label>
+                            <input asp-for="MinimumStock" class="form-control" placeholder="0" />
+                            <div class="form-text">Alerta cuando el stock baje de este nivel.</div>
+                            <span asp-validation-for="MinimumStock" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ImageUrl" class="form-label fw-medium"></label>
+                            <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-medium"></label>
+                            @Html.DropDownListFor(m => m.CategoryId, (SelectList)ViewBag.Categories,
+                                "-- Seleccionar categoría --",
+                                new { @class = "form-select" })
+                            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SupplierId" class="form-label fw-medium"></label>
+                            @Html.DropDownListFor(m => m.SupplierId, (SelectList)ViewBag.Suppliers,
+                                "-- Seleccionar proveedor --",
+                                new { @class = "form-select" })
+                            <span asp-validation-for="SupplierId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-circle me-1"></i>Guardar Producto
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

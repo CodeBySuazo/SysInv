@@ -1,0 +1,78 @@
+@* ════ Views/Products/Edit.cshtml ════ *@
+@model ProductViewModel
+@{ ViewData["Title"] = "Editar Producto"; }
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header fw-semibold d-flex align-items-center justify-content-between">
+                <span><i class="bi bi-pencil text-warning me-2"></i>Editar Producto</span>
+                <span class="badge bg-secondary font-monospace">@Model.SKU</span>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                    <!-- SKU es de solo lectura -->
+                    <div class="alert alert-info small py-2 mb-3">
+                        <i class="bi bi-info-circle me-1"></i>
+                        El SKU <strong>@Model.SKU</strong> no puede modificarse una vez creado.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="Name" class="form-label fw-medium"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label fw-medium"></label>
+                            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Price" class="form-label fw-medium"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">RD$</span>
+                                <input asp-for="Price" class="form-control" step="0.01" />
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="MinimumStock" class="form-label fw-medium"></label>
+                            <input asp-for="MinimumStock" class="form-control" />
+                            <span asp-validation-for="MinimumStock" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-medium">Stock Actual</label>
+                            <input type="text" value="@Model.CurrentStock" class="form-control" readonly />
+                            <div class="form-text">Modificar con entradas/salidas.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-medium"></label>
+                            @Html.DropDownListFor(m => m.CategoryId, (SelectList)ViewBag.Categories,
+                                new { @class = "form-select" })
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SupplierId" class="form-label fw-medium"></label>
+                            @Html.DropDownListFor(m => m.SupplierId, (SelectList)ViewBag.Suppliers,
+                                new { @class = "form-select" })
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="ImageUrl" class="form-label fw-medium"></label>
+                            <input asp-for="ImageUrl" class="form-control" />
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning px-4 text-white">
+                            <i class="bi bi-check-circle me-1"></i>Actualizar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

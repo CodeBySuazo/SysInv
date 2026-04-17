@@ -1,0 +1,59 @@
+@* ════ Views/Inventory/Entry.cshtml ════ *@
+@model EntryViewModel
+@{ ViewData["Title"] = "Registrar Entrada"; }
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white fw-semibold">
+                <i class="bi bi-box-arrow-in-down me-2"></i>Registrar Entrada de Inventario
+            </div>
+            <div class="card-body">
+                <form asp-action="Entry" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProductId" class="form-label fw-medium"></label>
+                        @Html.DropDownListFor(m => m.ProductId, (SelectList)ViewBag.Products,
+                            "-- Seleccionar producto --",
+                            new { @class = "form-select", id = "productSelect" })
+                        <span asp-validation-for="ProductId" class="text-danger small"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Quantity" class="form-label fw-medium"></label>
+                            <input asp-for="Quantity" class="form-control" min="1" />
+                            <span asp-validation-for="Quantity" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="MovementDate" class="form-label fw-medium"></label>
+                            <input asp-for="MovementDate" class="form-control" type="datetime-local" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="DocumentNumber" class="form-label fw-medium"></label>
+                            <input asp-for="DocumentNumber" class="form-control" placeholder="Ej: FAC-0001" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Reason" class="form-label fw-medium"></label>
+                            <textarea asp-for="Reason" class="form-control" rows="2"
+                                      placeholder="Ej: Compra mensual de stock..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success-subtle mt-4 p-3 rounded-3 bg-success bg-opacity-10 border-0">
+                        <i class="bi bi-info-circle me-2 text-success"></i>
+                        <small>Las entradas pueden cancelarse dentro de las primeras <strong>24 horas</strong>.</small>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="bi bi-check-circle me-1"></i>Confirmar Entrada
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

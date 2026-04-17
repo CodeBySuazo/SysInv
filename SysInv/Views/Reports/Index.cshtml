@@ -1,0 +1,93 @@
+@{ ViewData["Title"] = "Reportes"; }
+
+<div class="row g-4">
+
+    <!-- ── Reporte de Inventario ── -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold d-flex align-items-center gap-2">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-2">
+                    <i class="bi bi-file-earmark-pdf-fill text-primary fs-5"></i>
+                </div>
+                Reporte de Inventario
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-4">
+                    Genera un PDF con la lista completa de productos, stock actual,
+                    stock mínimo y valor total del inventario.
+                </p>
+                <form asp-controller="Reports" asp-action="Inventory" method="get" target="_blank">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium small">Filtrar por Categoría</label>
+                        @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories,
+                            "Todas las categorías", new { @class = "form-select form-select-sm" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium small">Filtrar por Proveedor</label>
+                        @Html.DropDownList("supplierId", (SelectList)ViewBag.Suppliers,
+                            "Todos los proveedores", new { @class = "form-select form-select-sm" })
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="onlyLowStock" name="onlyLowStock" value="true" />
+                        <label class="form-check-label small" for="onlyLowStock">
+                            Solo productos con <strong class="text-danger">bajo stock</strong>
+                        </label>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-download me-2"></i>Descargar PDF de Inventario
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-muted small">
+                <i class="bi bi-info-circle me-1"></i>
+                El reporte incluye gráfico de distribución por categoría y totales de valor.
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Reporte de Movimientos ── -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold d-flex align-items-center gap-2">
+                <div class="rounded-circle bg-warning bg-opacity-10 p-2">
+                    <i class="bi bi-file-earmark-bar-graph-fill text-warning fs-5"></i>
+                </div>
+                Reporte de Movimientos
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-4">
+                    Genera un PDF con el historial de entradas y salidas de inventario
+                    para el período seleccionado.
+                </p>
+                <form asp-controller="Reports" asp-action="Movements" method="get" target="_blank">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium small">Desde</label>
+                        <input type="date" name="from"
+                               value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")"
+                               class="form-control form-control-sm" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-medium small">Hasta</label>
+                        <input type="date" name="to"
+                               value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control form-control-sm" />
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning text-white">
+                            <i class="bi bi-download me-2"></i>Descargar PDF de Movimientos
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-muted small">
+                <i class="bi bi-info-circle me-1"></i>
+                Incluye resumen de entradas, salidas y balance neto del período.
+            </div>
+        </div>
+    </div>
+
+</div>

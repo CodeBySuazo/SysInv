@@ -1,0 +1,143 @@
+@* ════ Views/Inventory/Index.cshtml ════ *@
+@model IEnumerable<InventoryMovement>
+@{ ViewData["Title"] = "Historial de Movimientos"; }
+
+<!-- Filtros por fecha -->
+<form method="get" class="card mb-3">
+    <div class="card-body py-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Desde</label>
+                <input type="date" name="from" value="@ViewBag.From" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Hasta</label>
+                <input type="date" name="to" value="@ViewBag.To" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-3 d-flex gap-1">
+                <button type="submit" class="btn btn-sm btn-primary flex-grow-1">
+                    <i class="bi bi-funnel"></i> Filtrar
+                </button>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-x"></i>
+                </a>
+            </div>
+            @if (User.IsInRole("Administrador"))
+            {
+                <div class="col-md-3 d-flex gap-2 justify-content-end">
+                    <a asp-action="Entry" class="btn btn-sm btn-success">
+                        <i class="bi bi-box-arrow-in-down me-1"></i>Registrar Entrada
+                    </a>
+                    <a asp-action="Exit" class="btn btn-sm btn-danger">
+                        <i class="bi bi-box-arrow-up me-1"></i>Registrar Salida
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</form>
+
+<div class="card">
+    <div class="card-header fw-semibold">
+        <i class="bi bi-arrow-left-right me-2 text-primary"></i>Movimientos de Inventario
+        <span class="badge bg-secondary ms-2">@Model.Count() registros</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tipo</th>
+                        <th>Producto</th>
+                        <th class="text-center">Cantidad</th>
+                        <th class="text-center">Stock Antes</th>
+                        <th class="text-center">Stock Después</th>
+                        <th>Motivo / Doc</th>
+                        <th>Fecha</th>
+                        <th>Usuario</th>
+                        @if (User.IsInRole("Administrador"))
+                        {
+                            <th></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr class="@(m.IsCancelled ? "opacity-50 text-decoration-line-through" : "")">
+                            <td class="text-muted small">@m.Id</td>
+                            <td>
+                                @if (m.Type == MovementType.Entry)
+                                {
+                                    <span class="badge bg-success-subtle text-success">
+                                        <i class="bi bi-arrow-down-circle"></i> Entrada
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger">
+                                        <i class="bi bi-arrow-up-circle"></i> Salida
+                                    </span>
+                                }
+                                @if (m.IsCancelled)
+                                {
+                                    <span class="badge bg-secondary ms-1">Cancelada</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-medium">@m.Product?.Name</div>
+                                <div class="text-muted font-monospace" style="font-size:.75rem;">@m.Product?.SKU</div>
+                            </td>
+                            <td class="text-center fw-bold">
+                                @if (m.Type == MovementType.Entry)
+                                {
+                                    <span class="text-success">+@m.Quantity</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">-@m.Quantity</span>
+                                }
+                            </td>
+                            <td class="text-center">@m.StockBefore</td>
+                            <td class="text-center fw-semibold">@m.StockAfter</td>
+                            <td class="text-muted small">
+                                @(m.Reason ?? "—")
+                                @if (!string.IsNullOrEmpty(m.DocumentNumber))
+                                {
+                                    <span class="badge bg-light text-dark ms-1">@m.DocumentNumber</span>
+                                }
+                            </td>
+                            <td class="text-muted small">@m.MovementDate.ToString("dd/MM/yy HH:mm")</td>
+                            <td class="text-muted small">@(m.User?.FullName ?? "Sistema")</td>
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <td>
+                                    @if (m.CanBeCancelled)
+                                    {
+                                        <form asp-action="Cancel" asp-route-id="@m.Id" method="post"
+                                              onsubmit="return confirm('¿Cancelar esta entrada y revertir el stock?')">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-sm btn-outline-danger" title="Cancelar entrada">
+                                                <i class="bi bi-x-circle"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-5">
+                                <i class="bi bi-inbox fs-1 d-block mb-2 opacity-25"></i>
+                                No hay movimientos para el período seleccionado.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

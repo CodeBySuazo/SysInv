@@ -1,0 +1,56 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Registrar Usuario"; }
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-person-plus-fill text-primary"></i>
+                <span class="fw-semibold">Nuevo Usuario</span>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label fw-medium"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="Ej: María García" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-medium"></label>
+                        <input asp-for="Email" class="form-control" placeholder="usuario@sysinv.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <label asp-for="Password" class="form-label fw-medium"></label>
+                            <input asp-for="Password" class="form-control" placeholder="Mín. 8 caracteres" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col">
+                            <label asp-for="ConfirmPassword" class="form-label fw-medium"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Repetir contraseña" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Role" class="form-label fw-medium"></label>
+                        <select asp-for="Role" class="form-select">
+                            <option value="Consultor">Consultor</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                        <div class="form-text">Consultor: solo lectura. Administrador: acceso completo.</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-circle me-1"></i>Registrar
+                        </button>
+                        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
